@@ -34,6 +34,10 @@ combined AS (
         calendar.is_available,
         calendar.reservation_id,
         calendar.listing_price,
+        CASE
+            WHEN calendar.is_available THEN 0
+            ELSE calendar.listing_price
+        END AS revenue,
         calendar.minimum_nights,
         calendar.maximum_nights,
         -- columns from listings
