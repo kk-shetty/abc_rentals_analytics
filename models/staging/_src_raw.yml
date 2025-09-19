@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: dbt_db
+    schema: raw
+    tables:
+      - name: listings
+      - name: calendar
+      - name: generated_reviews
+      - name: amenities_changelog

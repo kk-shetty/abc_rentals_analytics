@@ -1,0 +1,86 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'abc_rentals_analytics'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'abc_rentals_analytics'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+models:
+  abc_rentals_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: mart
+
+seeds:
+  abc_rentals_analytics:
+    +schema: raw
+    +quote_columns: false   # prevents dbt from wrapping column names in quotes
+    listings:
+      +column_types:
+        id: integer
+        name: varchar
+        host_id: integer
+        host_name: varchar
+        host_since: timestamp
+        host_location: varchar
+        host_verifications: varchar
+        neighborhood: varchar
+        property_type: varchar
+        room_type: varchar
+        accommodates: integer
+        bathrooms_text: varchar
+        bedrooms: integer
+        beds: integer
+        amenities: varchar
+        price: float
+        number_of_reviews: integer
+        first_review: date
+        last_review: date
+        review_scores_rating: float
+    calendar:
+      +column_types:
+        listing_id: integer
+        date: timestamp
+        available: varchar
+        reservation_id: integer
+        price: float
+        minimum_nights: integer
+        maximum_nights: integer
+    generated_reviews:
+      +column_types:
+        id: integer
+        listing_id: integer
+        review_score: integer
+        review_date: date
+    amenities_changelog:
+      +column_types:
+        listing_id: integer
+        change_at: timestamp
+        amenities: varchar
+

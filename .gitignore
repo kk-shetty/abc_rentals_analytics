@@ -1,0 +1,8 @@
+# dbt stuff
+target/
+dbt_packages/
+logs/
+dbt_internal_packages/
+
+# OS
+.DS_Store
