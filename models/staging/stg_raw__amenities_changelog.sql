@@ -1,13 +1,18 @@
-with source as (
-    select * from {{ source('raw', 'amenities_changelog') }}
+WITH source AS (
+    SELECT
+        *
+    FROM
+        {{ source('raw', 'amenities_changelog') }}
 ),
-
-renamed as (
-    select
+renamed AS (
+    SELECT
         listing_id,
-        cast(change_at as date) as change_at,
-        parse_json(amenities) as amenities
-    from source
+        cast(change_at AS date) AS change_at,
+    parse_json(amenities) AS amenities
+FROM
+    source
 )
-
-select * from renamed
+SELECT
+    *
+FROM
+    renamed

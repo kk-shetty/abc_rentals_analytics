@@ -1,38 +1,38 @@
-with base as (
-    select
+WITH base AS (
+    SELECT
         *
-    from {{ ref('stg_raw__amenities_changelog') }}
+    FROM
+        {{ ref('stg_raw__amenities_changelog') }}
 ),
-
-exploded as (
-    select
+exploded AS (
+    SELECT
         listing_id,
         change_at,
-        trim(value::string) as amenity_name
-    from base,
-    lateral flatten(input => parse_json(amenities))
+        trim(value::string) AS amenity_name
+FROM
+    base,
+    LATERAL flatten(input => parse_json(amenities))
 ),
-
-versioned as (
-    select
+versioned AS (
+    SELECT
         listing_id,
         amenity_name,
-        change_at as valid_from,
-        lead(change_at) over (
-            partition by listing_id, amenity_name
-            order by change_at
-        ) as next_change_at
-    from exploded
+        change_at AS valid_from,
+        lead(change_at) OVER (PARTITION BY listing_id,
+            amenity_name ORDER BY change_at) AS next_change_at
+    FROM
+        exploded
 ),
-
-final as (
-    select
+final AS (
+    SELECT
         listing_id,
         amenity_name,
         valid_from,
-        coalesce(next_change_at, '9999-12-31'::timestamp) as valid_to
-    from versioned
+        coalesce(next_change_at, '9999-12-31'::timestamp) AS valid_to
+    FROM
+        versioned
 )
-
-select * from final
-
+SELECT
+    *
+FROM
+    final

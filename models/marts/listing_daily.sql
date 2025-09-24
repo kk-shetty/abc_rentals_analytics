@@ -61,8 +61,9 @@ combined AS (
         listing.last_review AS last_review_date,
         listing.review_scores_rating,
         -- columns from listing_availability
-        availability.available_nights,
+        availability.available_nights AS consecutive_nights_available,
         availability.availability_streak,
+        least(availability.available_nights, calendar.maximum_nights) AS consecutive_nights_reservable,
         -- columns from amenities_wide
         amenities.has_65_inch_hdtv_with_netflix_hbo_max_amazon_prime_video_standard_cable,
         amenities.has_air_conditioning,

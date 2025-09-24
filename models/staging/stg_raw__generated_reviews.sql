@@ -1,14 +1,19 @@
-with source as (
-    select * from {{ source('raw', 'generated_reviews') }}
+WITH source AS (
+    SELECT
+        *
+    FROM
+        {{ source('raw', 'generated_reviews') }}
 ),
-
-renamed as (
-    select
-        id as review_id,
+renamed AS (
+    SELECT
+        id AS review_id,
         listing_id,
         review_score,
-        cast(review_date as date) as review_date
-    from source
+        cast(review_date AS date) AS review_date
+FROM
+    source
 )
-
-select * from renamed
+SELECT
+    *
+FROM
+    renamed

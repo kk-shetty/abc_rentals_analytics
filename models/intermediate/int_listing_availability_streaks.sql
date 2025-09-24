@@ -12,7 +12,6 @@ WITH get_available_from AS (
     WHERE
         is_available = TRUE
 ),
-
 grouped_consecutive_availability AS (
     SELECT
         *,
@@ -24,15 +23,18 @@ grouped_consecutive_availability AS (
     FROM
         get_available_from
 ),
-
 final AS (
     SELECT
         listing_id,
         date,
-        row_number() OVER (PARTITION BY listing_id, available_from_grp ORDER BY date) AS availability_streak,
-        row_number() OVER (PARTITION BY listing_id, available_from_grp ORDER BY date DESC) AS available_nights
-    FROM
-        grouped_consecutive_availability
+        row_number() OVER (PARTITION BY listing_id,
+            available_from_grp ORDER BY date) AS availability_streak,
+        row_number() OVER (PARTITION BY listing_id,
+            available_from_grp ORDER BY date DESC) AS available_nights
+FROM
+    grouped_consecutive_availability
 )
-
-SELECT * FROM final
+SELECT
+    *
+FROM
+    final

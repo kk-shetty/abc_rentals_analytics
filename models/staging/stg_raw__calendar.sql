@@ -1,17 +1,26 @@
-with source as (
-    select * from {{ source('raw', 'calendar') }}
+WITH source AS (
+    SELECT
+        *
+    FROM
+        {{ source('raw', 'calendar') }}
 ),
-
-renamed as (
-    select
+renamed AS (
+    SELECT
         listing_id,
-        cast(date as date) as date,
-        case when available = 't' then true else false end as is_available,
-        reservation_id,
-        cast(price as numeric) as listing_price,
-        minimum_nights,
-        maximum_nights
-    from source
+        cast(date AS date) AS date,
+    CASE WHEN available = 't' THEN
+        TRUE
+    ELSE
+        FALSE
+    END AS is_available,
+    reservation_id,
+    cast(price AS numeric) AS listing_price,
+    minimum_nights,
+    maximum_nights
+FROM
+    source
 )
-
-select * from renamed
+SELECT
+    *
+FROM
+    renamed
