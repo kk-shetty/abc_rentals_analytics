@@ -29,6 +29,7 @@ final AS (
     SELECT
         listing_id,
         date,
+        row_number() OVER (PARTITION BY listing_id, available_from_grp ORDER BY date) AS availability_streak,
         row_number() OVER (PARTITION BY listing_id, available_from_grp ORDER BY date DESC) AS available_nights
     FROM
         grouped_consecutive_availability

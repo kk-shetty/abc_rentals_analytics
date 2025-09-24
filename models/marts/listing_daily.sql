@@ -62,6 +62,7 @@ combined AS (
         listing.review_scores_rating,
         -- columns from listing_availability
         availability.available_nights,
+        availability.availability_streak,
         -- columns from amenities_wide
         amenities.has_65_inch_hdtv_with_netflix_hbo_max_amazon_prime_video_standard_cable,
         amenities.has_air_conditioning,
