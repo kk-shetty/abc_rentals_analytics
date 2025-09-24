@@ -14,7 +14,10 @@ FROM
     {{ ref('listing_daily') }}
 WHERE
     availability_streak = 1
-    AND 1 = 1 qualify row_number() OVER (PARTITION BY listing_id ORDER BY least(available_nights, maximum_nights) DESC,
+    AND 1 = 1 
+QUALIFY row_number() OVER (
+    PARTITION BY listing_id 
+    ORDER BY least(available_nights, maximum_nights) DESC,
         available_nights DESC) = 1
 ORDER BY
     actual_nights_available DESC
